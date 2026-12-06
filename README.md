@@ -69,13 +69,8 @@ Use `AsyncState` for any data that loads, instead of writing your own
 loading or error messages:
 
 ```tsx
-<AsyncState
-  loading={loading}
-  error={error}
-  isEmpty={items.length === 0}
-  emptyText="No events yet."
->
-  {/* content */}
+<AsyncState loading={loading} error={error} isEmpty={items.length === 0} emptyText="No events yet.">
+	{/* content */}
 </AsyncState>
 ```
 
@@ -108,17 +103,17 @@ To format on save in VS Code:
 
 1. Install the recommended extensions. VS Code suggests them when you open
    the project (from `.vscode/extensions.json`):
-   - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) (`esbenp.prettier-vscode`)
-   - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) (`dbaeumer.vscode-eslint`)
+    - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) (`esbenp.prettier-vscode`)
+    - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) (`dbaeumer.vscode-eslint`)
 2. Create `.vscode/settings.json` (it is not committed, so you can keep your
    own editor settings) with:
 
-   ```json
-   {
-     "editor.formatOnSave": true,
-     "editor.defaultFormatter": "esbenp.prettier-vscode"
-   }
-   ```
+    ```json
+    {
+    	"editor.formatOnSave": true,
+    	"editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
+    ```
 
 3. Save any file and check that it is formatted. If nothing happens, open
    the Command Palette, run **Format Document With...**, and choose
