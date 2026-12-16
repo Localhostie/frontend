@@ -4,16 +4,16 @@ React + TypeScript app built with Vite.
 
 ## Requirements
 
-- Node.js <your version> (LTS)
-- pnpm <your version>
+- Node.js 26 (LTS)
+- pnpm 12
 
 Check with `node -v` and `pnpm -v`.
 
 ## Getting started
 
 ```powershell
-git clone <repo-url>
-cd Lokallagsportalen/frontend
+git clone https://github.com/Localhostie/frontend.git
+cd frontend
 pnpm install
 pnpm dev
 ```
@@ -47,15 +47,16 @@ pnpm lint; pnpm format:check; pnpm typecheck; pnpm build
 | anything else       | Page not found     |
 
 Routes are defined in `src/App.tsx`. All pages share the layout in
-`src/components/Layout.tsx` (header, content, footer).
+`src/layouts/MainLayout.tsx` (header, content, footer).
 
 ## Project structure
 
 ```
 src/
-  components/   Shared components (Layout, AsyncState)
+  api/          fakeApi.tsx: fake data until the backend is connected
+  components/   Shared components (AsyncState)
+  layouts/      Page layouts (MainLayout)
   pages/        One file per route
-  fakeApi.ts    Fake data until the backend is connected
   App.tsx       Routes
   main.tsx      App entry point
 ```
@@ -101,9 +102,27 @@ such as `"react-router/internal/..."`, even if your editor suggests them.
 
 ### Formatting and linting
 
-Prettier handles formatting and ESLint handles code problems. With VS Code
-and the ESLint and Prettier extensions installed, files are formatted on
-save (see `.vscode/settings.json`).
+Prettier handles formatting and ESLint handles code problems.
+
+To format on save in VS Code:
+
+1. Install the recommended extensions. VS Code suggests them when you open
+   the project (from `.vscode/extensions.json`):
+   - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) (`esbenp.prettier-vscode`)
+   - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) (`dbaeumer.vscode-eslint`)
+2. Create `.vscode/settings.json` (it is not committed, so you can keep your
+   own editor settings) with:
+
+   ```json
+   {
+     "editor.formatOnSave": true,
+     "editor.defaultFormatter": "esbenp.prettier-vscode"
+   }
+   ```
+
+3. Save any file and check that it is formatted. If nothing happens, open
+   the Command Palette, run **Format Document With...**, and choose
+   Prettier as the default.
 
 ### Branches
 
