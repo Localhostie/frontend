@@ -30,6 +30,7 @@ Open http://localhost:5173.
 | `pnpm format`       | Format all files with Prettier               |
 | `pnpm format:check` | Check formatting without changing files      |
 | `pnpm typecheck`    | Run the TypeScript type check                |
+| `pnpm generate:api` | Regenerate the API types from the backend    |
 
 Before opening a PR, run:
 
@@ -53,13 +54,28 @@ Routes are defined in `src/App.tsx`. All pages share the layout in
 
 ```
 src/
-  api/          fakeApi.tsx: fake data until the backend is connected
+  api/          API client, one file per resource, and generated types
   components/   Shared components (AsyncState)
   layouts/      Page layouts (MainLayout)
   pages/        One file per route
   App.tsx       Routes
   main.tsx      App entry point
 ```
+
+## API types
+
+The types and functions in `src/api/generated` are generated from the
+backend's OpenAPI spec. Never edit that folder by hand.
+
+To regenerate them after a backend change:
+
+1. Start the backend. In the backend repo, run
+   `dotnet run --launch-profile http`.
+2. In this repo, run `pnpm generate:api`.
+3. Commit the changes in `src/api/generated`.
+
+To call the API from a page, copy the pattern in `src/api/events.ts`.
+`src/pages/HomePage.tsx` shows how to use it.
 
 ## Conventions
 
@@ -78,12 +94,6 @@ loading or error messages:
   {/* content */}
 </AsyncState>
 ```
-
-To see each state on the home page:
-
-- `/`: list (after 1 second of loading)
-- `/?state=empty`: empty state
-- `/?state=error`: error state
 
 Work out `loading` from your state instead of calling `setLoading(true)` at
 the start of an effect. The React hooks lint rule reports that as an error.
